@@ -12,6 +12,9 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _counter = 0;
 
+  TextEditingController controllerlogin = TextEditingController();
+  TextEditingController controllersenha = TextEditingController();
+
   void _incrementCounter() {
     setState(() {
       _counter++;
@@ -23,18 +26,15 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-
         title: Text(widget.title),
         centerTitle: true,
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
-            //nome
+            // nome
             Row(
               children: [
                 Icon(Icons.account_circle, size: 15),
@@ -42,7 +42,8 @@ class _MyHomePageState extends State<MyHomePage> {
               ],
             ),
             Text("Tati Quebra Barraco "),
-            SizedBox(height: 10), // Espaço entre blocos
+            SizedBox(height: 10),
+
             Container(
               decoration: BoxDecoration(
                 color: Colors.pinkAccent,
@@ -50,21 +51,65 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
               height: 250,
               padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 20.0),
-
               child: Scrollbar(
                 thumbVisibility: true,
-
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Text(
                     textAlign: TextAlign.justify,
-                    "Lorem ipsum dolor sit amet, consectetur adipisZcing elit. Donec tempor commodo lacus, a dignissim urna semper feugiat. Aenean eu accumsan lorem. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Praesent et risus lacus.\n\nDonec lacinia mi dui, in sollicitudin elit eleifend non. Nullam in viverra risus. Maecenas et nisl ac lectus semper tincidunt. Sed sodales a odio quis faucibus.",
+                    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec tempor commodo lacus...",
                   ),
                 ),
               ),
             ),
-            SizedBox(height: 20), // Espaço entre blocos
-            // idade
+
+            TextField(maxLength: 5),
+            SizedBox(height: 10),
+
+            TextField(
+              controller: controllerlogin,
+              obscureText: false,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: "Digite seu login ",
+              ),
+            ),
+            SizedBox(height: 10),
+            TextField(
+              controller: controllersenha,
+              obscureText: true,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: "Digite sua senha ",
+              ),
+            ),
+            SizedBox(height: 10),
+            // ✅ Botão corrigido
+            SizedBox(
+              width: double.infinity,
+              height: 20,
+              child: ElevatedButton(
+                style: ButtonStyle(
+                  backgroundColor: WidgetStatePropertyAll(Colors.limeAccent),
+                ),
+                onPressed: () {
+                  // ação do botão aqui
+                  print(controllerlogin.text);
+                  print(controllersenha.text);
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.login, size: 15),
+                    SizedBox(width: 10),
+                    Text("Realizar login"),
+                  ],
+                ),
+              ),
+            ),
+
+            SizedBox(height: 20),
+
             Row(
               children: [
                 Icon(Icons.mail, size: 15),
@@ -72,8 +117,8 @@ class _MyHomePageState extends State<MyHomePage> {
               ],
             ),
             Text("late@TatiQuebraBarraco.edu.br "),
-            SizedBox(height: 20), // Espaço entre blocos
-            //Endereço
+            SizedBox(height: 20),
+
             Row(
               children: [
                 Icon(Icons.place, size: 15),
@@ -84,14 +129,8 @@ class _MyHomePageState extends State<MyHomePage> {
               ],
             ),
             Text("Rua Gaiola da quebrada , nº 666 "),
-            SizedBox(height: 20), // Espaço entre blocos
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
       ),
     );
   }
